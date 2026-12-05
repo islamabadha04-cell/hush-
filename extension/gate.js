@@ -9,7 +9,7 @@ if (!window.hush) {
     on: function (f) { this.cbs.push(f); f(this); }
   };
   (function () {
-    var D = { enabled: true, cosmetic: true, cookies: true, popups: true, youtube: true, spotify: true };
+    var D = { enabled: true, cosmetic: true, cookies: true, popups: true, beacons: true, youtube: true, youtubeShorts: true, spotify: true };
     function topHost() {
       try {
         if (location.ancestorOrigins && location.ancestorOrigins.length) {
@@ -33,6 +33,7 @@ if (!window.hush) {
       h.active = h.s.enabled && !paused(r.whitelist);
       if (document.documentElement) {
         document.documentElement.setAttribute('data-hush-popups', h.active && h.s.popups ? 'on' : 'off');
+        document.documentElement.setAttribute('data-hush-beacons', h.active && h.s.beacons ? 'on' : 'off');
         document.documentElement.setAttribute('data-hush-youtube', h.active && h.s.youtube ? 'on' : 'off');
       }
       h.cbs.forEach(function (f) { f(h); });
@@ -47,6 +48,7 @@ if (!window.hush) {
     window.addEventListener('message', function (e) {
       if (e.source !== window || !e.data) return;
       if (e.data.__hush === 'popup') window.hush.stat('popups');
+      if (e.data.__hush === 'beacon' && window.hush.active && window.hush.s.beacons) window.hush.stat('beacons');
       if (e.data.__hush === 'ytad' && window.hush.active && window.hush.s.youtube) window.hush.stat('ads');
     });
   })();

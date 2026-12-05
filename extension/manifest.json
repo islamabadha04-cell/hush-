@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Hush - Ad & Tracker Blocker",
-  "version": "2.0.0",
-  "description": "Fast ad, tracker and pop-up blocker with tracking-link cleaner, cookie banner hiding and an element picker. Free, no account, no data collected.",
+  "version": "2.1.0",
+  "description": "Fast ad, tracker and pop-up blocker with tracking-link cleaner, cookie banner hiding, beacon blocker and an element picker. Free, no account, no data collected.",
   "minimum_chrome_version": "111",
   "action": {
     "default_popup": "popup.html",

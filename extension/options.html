@@ -7,8 +7,17 @@
   <form class="add" id="wlForm"><input id="wl" placeholder="example.com" aria-label="Site to pause"><button id="wlAdd" type="submit">Add</button></form>
   <p id="wlMsg" class="mute err" role="status" hidden></p>
   <ul id="wlList"></ul>
+  <h2>Custom blocked domains</h2>
+  <p class="mute hint">Extra domains you want Hush to block everywhere (unless paused on a site).</p>
+  <form class="add" id="blForm"><input id="bl" placeholder="ads.example.com" aria-label="Domain to block"><button id="blAdd" type="submit">Add</button></form>
+  <p id="blMsg" class="mute err" role="status" hidden></p>
+  <ul id="blList"></ul>
   <h2>Elements you hid</h2><ul id="selList"></ul>
   <h2>Statistics</h2><p class="mute" id="stats"></p><button id="reset">Reset statistics</button>
+  <h2>Backup &amp; restore</h2>
+  <p class="mute hint">Export or restore your settings, paused sites, custom blocklist, and hidden elements as JSON.</p>
+  <div class="io"><button id="exportBtn" type="button">Export backup</button><button id="importBtn" type="button">Import backup</button><input id="importFile" type="file" accept=".json,application/json" hidden></div>
+  <p id="ioMsg" class="mute ok" role="status" hidden></p>
   <h2>About</h2>
-  <p class="mute">Hush runs entirely in your browser and sends nothing anywhere. Network rules are generated from EasyList and EasyPrivacy (c) their authors, licensed under GPLv3+ / CC BY-SA 3.0, see easylist.to.</p>
+  <p class="mute">Hush v2.1.0 runs entirely in your browser and sends nothing anywhere. Network rules are generated from EasyList and EasyPrivacy (c) their authors, licensed under GPLv3+ / CC BY-SA 3.0, see easylist.to.</p>
 </main><script src="options.js"></script></body></html>

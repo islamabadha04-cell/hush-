@@ -1,4 +1,12 @@
-var DEFAULTS = { enabled: true, network: true, privacy: true, params: true, cosmetic: true, cookies: true, popups: true, youtube: true, spotify: true };
+var DEFAULTS = {
+  enabled: true, network: true, privacy: true, params: true,
+  cosmetic: true, cookies: true, popups: true, beacons: true,
+  youtube: true, youtubeShorts: true, spotify: true
+};
+var DEFAULT_STATS = { ads: 0, popups: 0, beacons: 0, networkAds: 0, networkTrackers: 0 };
+var STAT_KEYS = { ads: true, popups: true, beacons: true };
+var BLOCK_TYPES = ['main_frame', 'sub_frame', 'script', 'image', 'xmlhttprequest', 'ping', 'media', 'other', 'stylesheet', 'font', 'websocket'];
+
 var applyQueue = Promise.resolve();
 var statQueue = Promise.resolve();
 var muteQueue = Promise.resolve();
@@ -15,21 +23,34 @@ function validDomains(list) {
 }
 
 async function applyRules() {
-  var r = await chrome.storage.local.get(['settings', 'whitelist']);
+  var r = await chrome.storage.local.get(['settings', 'whitelist', 'customBlocklist']);
   var s = Object.assign({}, DEFAULTS, r.settings || {});
   var wl = validDomains(r.whitelist);
+  var bl = validDomains(r.customBlocklist);
   var en = [], dis = [];
   (s.enabled && s.network ? en : dis).push('ads');
   (s.enabled && s.privacy ? en : dis).push('privacy');
   (s.enabled && s.params ? en : dis).push('params');
   await chrome.declarativeNetRequest.updateEnabledRulesets({ enableRulesetIds: en, disableRulesetIds: dis });
+
   var old = await chrome.declarativeNetRequest.getDynamicRules();
-  var addRules = wl.length ? [{
-    id: 1,
-    priority: 2,
-    action: { type: 'allowAllRequests' },
-    condition: { requestDomains: wl, resourceTypes: ['main_frame', 'sub_frame'] }
-  }] : [];
+  var addRules = [];
+  if (wl.length) {
+    addRules.push({
+      id: 1,
+      priority: 2,
+      action: { type: 'allowAllRequests' },
+      condition: { requestDomains: wl, resourceTypes: ['main_frame', 'sub_frame'] }
+    });
+  }
+  if (s.enabled && bl.length) {
+    addRules.push({
+      id: 2,
+      priority: 1,
+      action: { type: 'block' },
+      condition: { requestDomains: bl, resourceTypes: BLOCK_TYPES }
+    });
+  }
   await chrome.declarativeNetRequest.updateDynamicRules({
     removeRuleIds: old.map(function (x) { return x.id; }),
     addRules: addRules
@@ -68,7 +89,13 @@ async function handleMute(tab, value) {
 chrome.runtime.onInstalled.addListener(async function () {
   var r = await chrome.storage.local.get('settings');
   if (!r.settings) {
-    await chrome.storage.local.set({ settings: DEFAULTS, whitelist: [], userSelectors: {}, stats: { ads: 0, popups: 0 } });
+    await chrome.storage.local.set({
+      settings: DEFAULTS,
+      whitelist: [],
+      customBlocklist: [],
+      userSelectors: {},
+      stats: Object.assign({}, DEFAULT_STATS)
+    });
   }
   boot();
 });
@@ -76,7 +103,7 @@ chrome.runtime.onInstalled.addListener(async function () {
 chrome.runtime.onStartup.addListener(boot);
 
 chrome.storage.onChanged.addListener(function (c, area) {
-  if (area === 'local' && (c.settings || c.whitelist)) scheduleApply();
+  if (area === 'local' && (c.settings || c.whitelist || c.customBlocklist)) scheduleApply();
 });
 
 chrome.tabs.onRemoved.addListener(function (tabId) {
@@ -100,12 +127,25 @@ chrome.runtime.onMessage.addListener(function (m, sender) {
   if (m.type === 'mute' && sender.tab) {
     muteQueue = muteQueue.then(function () { return handleMute(sender.tab, !!m.value); }, function () {});
   }
-  if (m.type === 'stat' && (m.key === 'ads' || m.key === 'popups')) {
+  if (m.type === 'stat' && STAT_KEYS[m.key]) {
     statQueue = statQueue.then(async function () {
-      var r = await chrome.storage.local.get({ stats: { ads: 0, popups: 0 } });
-      var st = r.stats || { ads: 0, popups: 0 };
+      var r = await chrome.storage.local.get({ stats: Object.assign({}, DEFAULT_STATS) });
+      var st = Object.assign({}, DEFAULT_STATS, r.stats || {});
       st[m.key] = (st[m.key] || 0) + 1;
       await chrome.storage.local.set({ stats: st });
     }, function () {});
+  }
+  if (m.type === 'netstat') {
+    var da = Math.max(0, Math.floor(Number(m.ads) || 0));
+    var dt = Math.max(0, Math.floor(Number(m.trackers) || 0));
+    if (da || dt) {
+      statQueue = statQueue.then(async function () {
+        var r = await chrome.storage.local.get({ stats: Object.assign({}, DEFAULT_STATS) });
+        var st = Object.assign({}, DEFAULT_STATS, r.stats || {});
+        st.networkAds = (st.networkAds || 0) + da;
+        st.networkTrackers = (st.networkTrackers || 0) + dt;
+        await chrome.storage.local.set({ stats: st });
+      }, function () {});
+    }
   }
 });

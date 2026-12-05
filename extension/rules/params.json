@@ -1,1 +1,84 @@
-[{"id": 1, "priority": 1, "action": {"type": "redirect", "redirect": {"transform": {"queryTransform": {"removeParams": ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id", "fbclid", "gclid", "dclid", "msclkid", "igshid", "mc_eid", "yclid"]}}}}, "condition": {"regexFilter": "[?&](utm_(source|medium|campaign|term|content|id)|fbclid|gclid|dclid|msclkid|igshid|mc_eid|yclid)=", "resourceTypes": ["main_frame", "sub_frame"]}}]
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": [
+              "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
+              "utm_name", "utm_reader", "utm_referrer",
+              "fbclid", "fb_action_ids", "fb_action_types",
+              "gclid", "dclid", "gbraid", "wbraid", "msclkid",
+              "igshid", "igsh", "ig_rid", "mc_eid", "yclid",
+              "ttclid", "twclid", "li_fat_id", "mkt_tok",
+              "_gl", "vero_id", "oly_enc_id", "oly_anon_id"
+            ]
+          }
+        }
+      }
+    },
+    "condition": {
+      "regexFilter": "[?&](utm_(source|medium|campaign|term|content|id|name|reader|referrer)|fbclid|fb_action_(ids|types)|gclid|dclid|gbraid|wbraid|msclkid|igshid|igsh|ig_rid|mc_eid|yclid|ttclid|twclid|li_fat_id|mkt_tok|_gl|vero_id|oly_(enc|anon)_id)=",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["si"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": ["youtube.com", "youtu.be", "spotify.com"],
+      "regexFilter": "[?&]si=",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["ref_src", "ref_url", "share_id", "share_source"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "regexFilter": "[?&](ref_src|ref_url|share_id|share_source)=",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["share"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "requestDomains": ["instagram.com", "reddit.com", "x.com", "twitter.com"],
+      "regexFilter": "[?&]share=",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  }
+]

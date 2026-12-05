@@ -13,43 +13,84 @@ function showMsg(txt) {
 }
 
 function load() {
-  chrome.storage.local.get({ settings: {}, whitelist: [], stats: { ads: 0, popups: 0 } }, function (r) {
+  chrome.storage.local.get({
+    settings: {},
+    whitelist: [],
+    stats: { ads: 0, popups: 0, beacons: 0, networkAds: 0, networkTrackers: 0 }
+  }, function (r) {
     var on = r.settings.enabled !== false;
+    var st = r.stats || {};
+    var ads = st.ads || 0;
+    var pops = st.popups || 0;
+    var beacons = st.beacons || 0;
+    var total = ads + pops + beacons + (st.networkAds || 0) + (st.networkTrackers || 0);
     $('enabled').checked = on;
     $('state').textContent = on ? 'Protection on' : 'Protection off';
-    $('ads').textContent = r.stats.ads || 0;
-    $('pops').textContent = r.stats.popups || 0;
+    $('ads').textContent = String(ads);
+    $('pops').textContent = String(pops);
+    $('beacons').textContent = String(beacons);
+    $('total').textContent = String(total);
     if (domain) $('pause').checked = isPaused(r.whitelist, domain);
   });
+}
+
+function recordObservedNetwork(originKey, adsCount, trackerCount) {
+  if (!chrome.storage.session) return;
+  var key = 'seenNet_' + tabId;
+  chrome.storage.session.get(key, function (res) {
+    var prev = (res && res[key]) || {};
+    var sameNav = prev.origin === originKey;
+    var prevAds = sameNav ? (prev.ads || 0) : 0;
+    var prevTrackers = sameNav ? (prev.trackers || 0) : 0;
+    var deltaAds = Math.max(0, adsCount - prevAds);
+    var deltaTrackers = Math.max(0, trackerCount - prevTrackers);
+    var next = {};
+    next[key] = { origin: originKey, ads: Math.max(prevAds, adsCount), trackers: Math.max(prevTrackers, trackerCount) };
+    chrome.storage.session.set(next);
+    if (deltaAds || deltaTrackers) {
+      try { chrome.runtime.sendMessage({ type: 'netstat', ads: deltaAds, trackers: deltaTrackers }); } catch (e) {}
+    }
+  });
+}
+
+function setBreakdown(ads, trackers, links, badgeTxt) {
+  var total = ads + trackers + links;
+  var num = /^\d+$/.test(badgeTxt || '') ? Number(badgeTxt) : total;
+  if (total > num) num = total;
+  $('page').textContent = String(num);
+  $('pageBreak').textContent = 'Ads ' + ads + ' · Trackers ' + trackers + ' · Links ' + links;
 }
 
 function updatePageCount() {
   if (tabId == null) return;
   chrome.action.getBadgeText({ tabId: tabId }, function (txt) {
-    if (!chrome.runtime.lastError && /^\d+$/.test(txt || '')) {
-      $('page').textContent = txt;
-      return;
-    }
+    var badgeTxt = !chrome.runtime.lastError ? (txt || '') : '';
     if (!canRun || !chrome.declarativeNetRequest || !chrome.declarativeNetRequest.getMatchedRules) {
-      $('page').textContent = '0';
+      setBreakdown(0, 0, 0, badgeTxt);
       return;
     }
-    function queryRules(minTs) {
+    function queryRules(originTs) {
       var filter = { tabId: tabId };
-      if (minTs != null) filter.minTimeStamp = minTs;
+      if (originTs != null) filter.minTimeStamp = Math.max(0, originTs - 500);
       try {
         chrome.declarativeNetRequest.getMatchedRules(filter, function (res) {
           if (chrome.runtime.lastError || !res || !res.rulesMatchedInfo) {
-            $('page').textContent = '0';
+            setBreakdown(0, 0, 0, badgeTxt);
             return;
           }
-          var count = res.rulesMatchedInfo.filter(function (item) {
-            return !item.rule || item.rule.rulesetId !== '_dynamic';
-          }).length;
-          $('page').textContent = String(count);
+          var ads = 0, trackers = 0, links = 0;
+          res.rulesMatchedInfo.forEach(function (item) {
+            var rule = item && item.rule;
+            if (!rule) return;
+            if (rule.rulesetId === 'ads' || (rule.rulesetId === '_dynamic' && rule.ruleId === 2)) ads++;
+            else if (rule.rulesetId === 'privacy') trackers++;
+            else if (rule.rulesetId === 'params') links++;
+          });
+          setBreakdown(ads, trackers, links, badgeTxt);
+          recordObservedNetwork(originTs != null ? String(originTs) : domain, ads, trackers + links);
         });
       } catch (e) {
-        $('page').textContent = '0';
+        setBreakdown(0, 0, 0, badgeTxt);
       }
     }
     try {
@@ -61,7 +102,7 @@ function updatePageCount() {
           queryRules(null);
           return;
         }
-        queryRules(Math.max(0, results[0].result - 500));
+        queryRules(results[0].result);
       });
     } catch (e) {
       queryRules(null);

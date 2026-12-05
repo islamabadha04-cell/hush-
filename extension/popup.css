@@ -1,9 +1,13 @@
-body{width:310px;padding:16px}
+body{width:320px;padding:16px}
 header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
 header b{font-size:20px}header .mute{flex:1}
-.big{display:flex;align-items:baseline;gap:10px;padding:10px 0 14px}
-.big b{font-size:44px;line-height:1;color:var(--ac)}
-.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
-.stats b{font-size:22px;display:block}.stats span{color:var(--mute);font-size:12px}
+.big{padding:8px 0 12px}
+.big>div:first-child{display:flex;align-items:baseline;gap:10px}
+.big b{font-size:42px;line-height:1;color:var(--ac)}
+.break{margin-top:4px;font-size:12px}
+.life{display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px;border-top:1px solid var(--line);font-size:13px}
+.life b{font-size:16px;color:var(--ac)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:6px 0 12px}
+.stats b{font-size:18px;display:block}.stats span{color:var(--mute);font-size:11px}
 .btns{display:flex;gap:8px}.btns button{flex:1}
 .msg{margin:8px 0 0;color:#ff8b6e}
