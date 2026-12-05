@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Hush - Ad & Tracker Blocker",
+  "version": "2.0.0",
+  "description": "Fast ad, tracker and pop-up blocker with tracking-link cleaner, cookie banner hiding and an element picker. Free, no account, no data collected.",
+  "minimum_chrome_version": "111",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Hush",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "options_ui": {
+    "page": "options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["declarativeNetRequest", "storage", "activeTab", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "declarative_net_request": {
+    "rule_resources": [
+      {"id": "ads", "enabled": true, "path": "rules/ads.json"},
+      {"id": "privacy", "enabled": true, "path": "rules/privacy.json"},
+      {"id": "params", "enabled": true, "path": "rules/params.json"}
+    ]
+  },
+  "content_scripts": [
+    {"matches": ["<all_urls>"], "js": ["gate.js", "cosmetic.js"], "run_at": "document_start", "all_frames": true},
+    {"matches": ["<all_urls>"], "js": ["popup_guard.js"], "run_at": "document_start", "all_frames": true, "world": "MAIN"},
+    {"matches": ["https://www.youtube.com/*"], "js": ["youtube_guard.js"], "run_at": "document_start", "world": "MAIN"},
+    {"matches": ["https://www.youtube.com/*"], "js": ["youtube.js"], "run_at": "document_idle"},
+    {"matches": ["https://open.spotify.com/*"], "js": ["spotify.js"], "run_at": "document_idle"}
+  ]
+}

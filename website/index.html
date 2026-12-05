@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hush: a free ad, tracker and pop-up blocker for Chrome</title>
+<meta name="description" content="Hush blocks about 48,000 ad servers, cleans tracking links, stops pop-ups and skips YouTube ads. Free, no account, nothing leaves your browser.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hush: a free ad, tracker and pop-up blocker for Chrome">
+<meta property="og:description" content="Blocks about 48,000 ad servers, cuts off over 1,850 trackers, cleans tracking links, stops pop-ups and skips YouTube ads. Free, no account, nothing leaves your browser.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Hush: a free ad, tracker and pop-up blocker for Chrome">
+<meta name="twitter:description" content="Free Chrome ad, tracker and pop-up blocker. Runs locally in your browser with no account and no data collected.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%2314202e'/%3E%3Crect x='6' y='15' width='20' height='2.4' rx='1.2' fill='%232ec4ae'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eaeff3;--ink:#14202e;--mute:#4d5d70;--teal:#0b7a6b;--sig:#d9441f;--line:#c9d3dc;--card:#f6f8fa;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0e1823;--ink:#e9eef2;--mute:#9db0c2;--teal:#2ec4ae;--sig:#ff6b45;--line:#26394d;--card:#14212f;color-scheme:dark}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;font-size:18px;line-height:1.55}
+a{color:inherit}
+.wrap{width:min(1040px,92vw);margin:0 auto}
+nav{display:flex;justify-content:space-between;align-items:center;padding:22px 0}
+nav b{font-size:22px;font-weight:800;letter-spacing:-.02em}
+nav a{text-decoration:none;color:var(--mute);margin-left:22px;font-size:16px}
+nav a:hover{color:var(--ink)}
+h1{font-size:clamp(40px,7vw,84px);line-height:1;letter-spacing:-.035em;font-weight:800;margin:36px 0 18px;max-width:14ch}
+.lead{max-width:56ch;color:var(--mute);font-size:20px;margin:0 0 28px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.btn{display:inline-block;padding:14px 24px;border-radius:12px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:var(--bg)}
+.btn:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 18px 22px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:6px}
+.bar span{color:var(--mute);font-size:15px}
+#sw{display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;padding:6px}
+#sw i{width:46px;height:26px;border-radius:13px;background:var(--sig);position:relative;transition:background .25s}
+#sw i:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:transform .25s}
+#sw[aria-checked=true] i{background:var(--teal)}#sw[aria-checked=true] i:after{transform:translateX(20px)}
+canvas{width:100%;height:200px;display:block}
+section{padding:72px 0 0}
+h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.025em;line-height:1.1;margin:0 0 24px;font-weight:800}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 48px;margin:0}
+dl div{padding:16px 0;border-top:1px solid var(--line)}
+dt{font-weight:600}dd{margin:2px 0 0;color:var(--mute);font-size:16px}
+ol{padding-left:1.2em;max-width:60ch}ol li{margin:0 0 10px}
+code{background:var(--card);border:1px solid var(--line);padding:1px 7px;border-radius:6px;font-size:.88em}
+.note{max-width:64ch;color:var(--mute)}
+details{border-top:1px solid var(--line);padding:14px 0;max-width:68ch}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mute);margin:8px 0 0}
+footer{margin-top:90px;border-top:1px solid var(--line);padding:26px 0 50px;color:var(--mute);font-size:14px}
+footer p{max-width:72ch;margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}#sw i,#sw i:after{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav><b>Hush</b><div><a href="#features">Features</a><a href="#install">Install</a><a href="#limits">Limits</a><a href="#faq">FAQ</a></div></nav>
+  <header>
+    <h1>Turn the ads down to nothing.</h1>
+    <p class="lead">Hush is a free Chrome extension that blocks about 48,000 ad servers, cleans tracking links, stops pop-ups and skips YouTube ads. It runs in your browser and sends nothing anywhere.</p>
+    <div class="btns"><a class="btn main" href="downloads/hush-extension.zip" download>Download for Chrome</a><a class="btn" href="#install">How to install</a></div>
+    <div class="stage">
+      <div class="bar"><span id="cap">Without Hush: every ad is a spike.</span>
+        <button id="sw" role="switch" aria-checked="false"><span>Hush</span><i></i></button></div>
+      <canvas id="wave" aria-label="Animated sound wave: spiky with ads, flat with Hush on" role="img"></canvas>
+    </div>
+  </header>
+
+  <section id="features">
+    <h2>What it does</h2>
+    <dl>
+      <div><dt>Blocks ad networks</dt><dd>Stops requests to roughly 48,000 known ad servers before the page loads them.</dd></div>
+      <div><dt>Blocks trackers</dt><dd>Over 1,850 analytics and tracking servers are cut off as well.</dd></div>
+      <div><dt>Cleans tracking links</dt><dd>Removes utm_*, fbclid, gclid and similar tags from addresses you open.</dd></div>
+      <div><dt>Stops pop-ups</dt><dd>Blocks windows that open without a click from you.</dd></div>
+      <div><dt>Hides cookie banners</dt><dd>Hides the common consent boxes. Turn it off for a site that needs one.</dd></div>
+      <div><dt>Hides leftover ad boxes</dt><dd>Removes the empty ad slots that blocked ads leave behind.</dd></div>
+      <div><dt>Element picker</dt><dd>Click anything on a page to hide it there for good. Undo it in Settings.</dd></div>
+      <div><dt>YouTube and Spotify Web</dt><dd>Optional. Skips YouTube video ads and mutes Spotify Web Player ads while they play.</dd></div>
+      <div><dt>Pause on any site</dt><dd>One switch in the popup. Your list is kept in Settings.</dd></div>
+    </dl>
+  </section>
+
+  <section id="install">
+    <h2>Install in a minute</h2>
+    <ol>
+      <li>Download the zip above and unzip it. You get a folder called <code>hush</code>.</li>
+      <li>Open <code>chrome://extensions</code> and turn on <b>Developer mode</b> (top right).</li>
+      <li>Click <b>Load unpacked</b> and choose the <code>hush</code> folder.</li>
+      <li>Pin Hush from the puzzle-piece menu. The number on its icon is how many requests it blocked on the current page.</li>
+    </ol>
+    <p class="note">Edge and Brave can load it the same way from their extensions page.</p>
+  </section>
+
+  <section id="limits">
+    <h2>What Hush can’t do</h2>
+    <p class="note">Chrome’s current extension system limits what any blocker can do, so Hush will not catch every ad. YouTube and Spotify put their ads inside the stream itself, so Hush skips or mutes them instead of removing them, and those two features can stop working whenever the sites change. Both services’ terms discourage ad blockers, so turn those two features off in Settings if you would rather not risk your account.</p>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>Does Hush collect my data?</summary><p>No. It makes no network requests of its own, has no account and no analytics. Your settings and counters are stored in your browser. Details are in the <a href="privacy.html">privacy policy</a>.</p></details>
+    <details><summary>Why does it ask for access to all sites?</summary><p>To hide ad boxes and block pop-ups on any page you visit. The checks happen on your device.</p></details>
+    <details><summary>Is it legal?</summary><p>Running an ad blocker is common and generally allowed. Some sites’ terms of service forbid it, which can affect your account there. This is not legal advice.</p></details>
+    <details><summary>A site looks broken. What do I do?</summary><p>Open the Hush popup and pause it on that site. If it keeps happening, email <a href="mailto:islamabad.ha04@atomicmail.io">islamabad.ha04@atomicmail.io</a> with the site address.</p></details>
+  </section>
+
+  <footer>
+    <p>Network rules are generated from EasyList and EasyPrivacy, © their authors, licensed under GPLv3+ and CC BY-SA 3.0. See easylist.to.</p>
+    <p>Hush is independent and not affiliated with Google, YouTube or Spotify. <a href="privacy.html">Privacy policy</a> · <a href="mailto:islamabad.ha04@atomicmail.io">Contact</a></p>
+  </footer>
+</div>
+<script>
+(function(){
+  var c=document.getElementById('wave'),x=c.getContext('2d'),sw=document.getElementById('sw'),cap=document.getElementById('cap');
+  var calm=false,amp=1,t=0,reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  function css(n){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()}
+  function size(){var d=window.devicePixelRatio||1;c.width=c.clientWidth*d;c.height=c.clientHeight*d;x.setTransform(d,0,0,d,0,0);draw()}
+  function path(w,h,a){
+    x.beginPath();
+    for(var i=0;i<=w;i+=3){
+      var env=Math.pow(Math.max(0,Math.sin(i*.021+t*.7)),6);
+      var y=h/2+Math.sin(i*.045+t)*h*.07*(.15+a*.85)+Math.sin(i*.27+t*4)*env*h*.42*a+Math.sin(i*.04+t*.6)*2*(1-a);
+      i?x.lineTo(i,y):x.moveTo(i,y);
+    }
+  }
+  function draw(){
+    var w=c.clientWidth,h=c.clientHeight;
+    x.clearRect(0,0,w,h);x.lineWidth=3;x.lineJoin='round';x.lineCap='round';
+    x.globalAlpha=Math.min(1,.15+amp);x.strokeStyle=css('--sig');path(w,h,amp);x.stroke();
+    x.globalAlpha=1-amp*.9;x.strokeStyle=css('--teal');path(w,h,amp);x.stroke();
+    x.globalAlpha=1;
+  }
+  function frame(){var target=calm?0:1;amp+=(target-amp)*.07;t+=.02;draw();requestAnimationFrame(frame)}
+  sw.addEventListener('click',function(){
+    calm=!calm;sw.setAttribute('aria-checked',calm);
+    cap.textContent=calm?'With Hush: the line goes flat.':'Without Hush: every ad is a spike.';
+    if(reduce){amp=calm?0:1;draw()}
+  });
+  addEventListener('resize',size);size();
+  if(!reduce)requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

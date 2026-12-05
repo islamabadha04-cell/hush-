@@ -1,0 +1,4 @@
+extension/_metadata/
+.vercel/
+.DS_Store
+Thumbs.db

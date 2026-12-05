@@ -1,0 +1,9 @@
+body{width:310px;padding:16px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+header b{font-size:20px}header .mute{flex:1}
+.big{display:flex;align-items:baseline;gap:10px;padding:10px 0 14px}
+.big b{font-size:44px;line-height:1;color:var(--ac)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
+.stats b{font-size:22px;display:block}.stats span{color:var(--mute);font-size:12px}
+.btns{display:flex;gap:8px}.btns button{flex:1}
+.msg{margin:8px 0 0;color:#ff8b6e}

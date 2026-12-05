@@ -1,0 +1,7 @@
+main{max-width:620px;margin:0 auto;padding:32px 20px 60px}
+h1{font-size:28px;margin:0 0 8px}h2{font-size:16px;margin:30px 0 6px;color:var(--ac)}
+.row small{display:block;color:var(--mute);margin-top:2px}
+.add{display:flex;gap:8px;margin:8px 0}.add input{flex:1;padding:8px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit}
+.err{margin:4px 0 8px;color:#ff8b6e}
+ul{list-style:none;padding:0;margin:0}li{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid var(--line);word-break:break-all}
+li button{padding:3px 10px}

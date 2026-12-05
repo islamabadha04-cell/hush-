@@ -1,0 +1,3 @@
+Hush - original code (c) the Hush authors.
+rules/ads.json and rules/privacy.json contain domain data derived from EasyList and EasyPrivacy
+(https://easylist.to/), (c) the EasyList authors, dual-licensed GPLv3+ and CC BY-SA 3.0.

@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Hush</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><b>Hush</b><span id="state" class="mute">Protection on</span><label class="sw"><input type="checkbox" id="enabled" aria-label="Protection"><i></i></label></header>
+  <section class="big"><b id="page">0</b><span>blocked on this page</span></section>
+  <label class="row"><span>Pause on <b id="host">this site</b></span><span class="sw"><input type="checkbox" id="pause"><i></i></span></label>
+  <div class="stats"><div><b id="ads">0</b><span>video and audio ads skipped</span></div><div><b id="pops">0</b><span>pop-ups stopped</span></div></div>
+  <div class="btns"><button id="pick">Block an element</button><button id="opts">Settings</button></div>
+  <p id="msg" class="mute msg" role="status" hidden></p>
+  <script src="popup.js"></script>
+</body></html>
