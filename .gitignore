@@ -2,3 +2,7 @@ extension/_metadata/
 .vercel/
 .DS_Store
 Thumbs.db
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/

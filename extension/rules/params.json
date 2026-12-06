@@ -8,25 +8,74 @@
         "transform": {
           "queryTransform": {
             "removeParams": [
-              "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id",
-              "utm_name", "utm_reader", "utm_referrer",
-              "fbclid", "fb_action_ids", "fb_action_types",
-              "gclid", "dclid", "gbraid", "wbraid", "msclkid",
-              "igshid", "igsh", "ig_rid", "mc_eid", "yclid",
-              "ttclid", "twclid", "li_fat_id", "mkt_tok",
-              "_gl", "vero_id", "oly_enc_id", "oly_anon_id"
+              "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+              "utm_id", "utm_name", "utm_reader", "utm_referrer"
             ]
           }
         }
       }
     },
     "condition": {
-      "regexFilter": "[?&](utm_(source|medium|campaign|term|content|id|name|reader|referrer)|fbclid|fb_action_(ids|types)|gclid|dclid|gbraid|wbraid|msclkid|igshid|igsh|ig_rid|mc_eid|yclid|ttclid|twclid|li_fat_id|mkt_tok|_gl|vero_id|oly_(enc|anon)_id)=",
+      "regexFilter": "[?&]utm_(source|medium|campaign|term|content|id|name|reader|referrer)=",
       "resourceTypes": ["main_frame", "sub_frame"]
     }
   },
   {
     "id": 2,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["fbclid", "fb_action_ids", "fb_action_types", "gclid", "dclid", "gbraid", "wbraid", "msclkid"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "regexFilter": "[?&](fbclid|fb_action_(ids|types)|gclid|dclid|gbraid|wbraid|msclkid)=",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 3,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["igshid", "igsh", "ig_rid", "ttclid", "twclid", "li_fat_id", "yclid"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "regexFilter": "[?&](igshid|igsh|ig_rid|ttclid|twclid|li_fat_id|yclid)=",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 4,
+    "priority": 1,
+    "action": {
+      "type": "redirect",
+      "redirect": {
+        "transform": {
+          "queryTransform": {
+            "removeParams": ["mc_eid", "mkt_tok", "_gl", "vero_id", "oly_enc_id", "oly_anon_id"]
+          }
+        }
+      }
+    },
+    "condition": {
+      "regexFilter": "[?&](mc_eid|mkt_tok|_gl|vero_id|oly_(enc|anon)_id)=",
+      "resourceTypes": ["main_frame", "sub_frame"]
+    }
+  },
+  {
+    "id": 5,
     "priority": 1,
     "action": {
       "type": "redirect",
@@ -45,7 +94,7 @@
     }
   },
   {
-    "id": 3,
+    "id": 6,
     "priority": 1,
     "action": {
       "type": "redirect",
@@ -63,7 +112,7 @@
     }
   },
   {
-    "id": 4,
+    "id": 7,
     "priority": 1,
     "action": {
       "type": "redirect",

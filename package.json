@@ -1,0 +1,12 @@
+{
+  "name": "hush-project",
+  "version": "2.1.0",
+  "private": true,
+  "description": "Hush Chrome ad & tracker blocker extension and static site",
+  "scripts": {
+    "test": "node --test tests/unit.test.mjs && python tests/e2e/test_extension.py",
+    "test:unit": "node --test tests/unit.test.mjs",
+    "test:e2e": "python tests/e2e/test_extension.py",
+    "zip": "python scripts/build_zip.py"
+  }
+}

@@ -14,24 +14,27 @@ Unzip, then File > Open Folder and choose the `hush-project` folder.
 3. Load unpacked > choose the `extension` folder
 4. After any code change, click the refresh icon on the Hush card.
 
+## Automated tests
+Run unit, ruleset, HTML, and ZIP checks (Node.js 20+ required):
+
+    npm.cmd run test:unit
+
+Run real Chromium extension E2E tests (requires Python + `playwright` + `playwright install chromium`):
+
+    npm.cmd run test:e2e
+
+Run the full test suite:
+
+    npm.cmd test
+
+GitHub Actions (`.github/workflows/ci.yml`) runs both suites automatically on every push and pull request to `main`.
+
 ## Update the website download
 The site serves `website/downloads/hush-extension.zip`. After changing the extension, rebuild it:
 
-On macOS / Linux:
+    python scripts/build_zip.py
 
-    cd hush-project
-    rm -f website/downloads/hush-extension.zip
-    cp -r extension /tmp/hush && (cd /tmp && zip -r hush.zip hush) && mv /tmp/hush.zip website/downloads/hush-extension.zip
-
-On Windows (PowerShell):
-
-    Remove-Item website\downloads\hush-extension.zip -ErrorAction SilentlyContinue
-    Copy-Item -Recurse extension $env:TEMP\hush -Force
-    Remove-Item -Recurse -Force $env:TEMP\hush\_metadata -ErrorAction SilentlyContinue
-    Compress-Archive -Path $env:TEMP\hush -DestinationPath website\downloads\hush-extension.zip -Force
-    Remove-Item -Recurse -Force $env:TEMP\hush
-
-(The zip contains a folder called `hush`, matching the install steps on the website.)
+(Or on Windows PowerShell via `npm.cmd run zip`. The zip contains a folder called `hush`, matching the install steps on the website, and excludes `extension/_metadata/`.)
 
 ## Deploy the website
     cd website
